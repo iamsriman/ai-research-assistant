@@ -1,0 +1,28 @@
+# Environment
+.env
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local database
+research_assistant.db
+
+# Vector database
+chroma_db/
+
+# Uploaded PDFs
+data/raw_documents/

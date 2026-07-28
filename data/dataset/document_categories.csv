@@ -1,0 +1,35 @@
+text,label
+"Artificial intelligence systems use reasoning planning knowledge representation and intelligent agents to solve complex problems.","Artificial Intelligence"
+"AI systems simulate intelligent behavior including reasoning decision making and autonomous agents.","Artificial Intelligence"
+"Artificial intelligence enables machines to perform tasks requiring human-like intelligence and reasoning.","Artificial Intelligence"
+"Intelligent agents perceive environments and make decisions using artificial intelligence techniques.","Artificial Intelligence"
+
+"Machine learning algorithms learn patterns from training data to make predictions on unseen examples.","Machine Learning"
+"Supervised learning uses labelled datasets for classification and regression problems.","Machine Learning"
+"Random forest support vector machines and gradient boosting are common machine learning algorithms.","Machine Learning"
+"Machine learning models require training validation testing and performance evaluation.","Machine Learning"
+
+"Computer vision enables machines to understand images videos and visual information.","Computer Vision"
+"Convolutional neural networks are widely used for image classification object detection and segmentation.","Computer Vision"
+"Object detection identifies and localizes objects inside digital images.","Computer Vision"
+"Image segmentation divides an image into meaningful regions for visual analysis.","Computer Vision"
+
+"Natural language processing enables computers to understand and generate human language.","Natural Language Processing"
+"Transformers and attention mechanisms are widely used for language modeling and text generation.","Natural Language Processing"
+"Large language models process text using tokenization embeddings and transformer architectures.","Natural Language Processing"
+"Named entity recognition sentiment analysis translation and text summarization are NLP tasks.","Natural Language Processing"
+
+"Robotics combines sensing planning control and actuation to build autonomous machines.","Robotics"
+"Robotic systems use sensors actuators motion planning and control algorithms.","Robotics"
+"Autonomous robots perceive their environment and perform physical actions.","Robotics"
+"Robot navigation involves localization mapping obstacle avoidance and path planning.","Robotics"
+
+"Cyber security protects computer systems networks and information from attacks and unauthorized access.","Cyber Security"
+"Malware phishing ransomware intrusion detection and network attacks are cyber security threats.","Cyber Security"
+"Encryption authentication firewalls and access control improve information security.","Cyber Security"
+"Cybersecurity systems detect vulnerabilities malicious activity and security breaches.","Cyber Security"
+
+"Cloud computing provides scalable computing storage networking and software services over the internet.","Cloud Computing"
+"Cloud platforms provide virtual machines containers storage databases and serverless computing.","Cloud Computing"
+"Infrastructure as a service platform as a service and software as a service are cloud computing models.","Cloud Computing"
+"Cloud systems use virtualization distributed infrastructure and elastic resource allocation.","Cloud Computing"

@@ -1,0 +1,84 @@
+import json
+import os
+import tensorflow as tf
+
+
+MODEL_PATH = "models/tf_classifier.keras"
+LABELS_PATH = "models/labels.json"
+
+
+_model = None
+_labels = None
+
+
+def load_classifier():
+    global _model, _labels
+
+    if _model is None:
+        if not os.path.exists(MODEL_PATH):
+            raise FileNotFoundError(
+                "TensorFlow classifier not found. Train the model first."
+            )
+
+        _model = tf.keras.models.load_model(
+            MODEL_PATH
+        )
+
+    if _labels is None:
+        if not os.path.exists(LABELS_PATH):
+            raise FileNotFoundError(
+                "Classifier labels file not found."
+            )
+
+        with open(
+            LABELS_PATH,
+            "r",
+            encoding="utf-8"
+        ) as file:
+            _labels = json.load(file)
+
+    return _model, _labels
+
+
+def predict_category(text: str):
+    if not text or not text.strip():
+        raise ValueError(
+            "Document text is empty."
+        )
+
+    model, labels = load_classifier()
+
+    # Limit very large input
+    text = text[:20000]
+
+    # IMPORTANT:
+    # Pass input explicitly as TensorFlow string tensor
+    input_tensor = tf.constant(
+        [text],
+        dtype=tf.string
+    )
+
+    predictions = model(
+        input_tensor,
+        training=False
+    ).numpy()[0]
+
+    predicted_index = int(
+        tf.argmax(predictions).numpy()
+    )
+
+    confidence = float(
+        predictions[predicted_index]
+    )
+
+    category = labels[
+        str(predicted_index)
+    ]
+
+    return {
+        "category": category,
+        "confidence": round(
+            confidence,
+            4
+        )
+    }

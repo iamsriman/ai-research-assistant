@@ -1,0 +1,11 @@
+documents
+────────────────────────
+id
+document_id
+file_name
+file_path
+upload_timestamp
+total_pages
+total_chunks
+processing_status
+category
