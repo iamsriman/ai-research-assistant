@@ -1,19 +1,17 @@
 import json
-import os
+from config.settings import settings
 
 MODEL_PATH = "models/tf_classifier.keras"
 LABELS_PATH = "models/labels.json"
 
-ENABLE_CLASSIFIER = (
-    os.getenv("ENABLE_CLASSIFIER", "true").lower() == "true"
-)
+
 
 _model = None
 _labels = None
 
 
 def load_classifier():
-    if not ENABLE_CLASSIFIER:
+    if not settings.ENABLE_CLASSIFIER:
         raise RuntimeError("Classifier is disabled.")
 
     global _model, _labels
@@ -41,7 +39,7 @@ def load_classifier():
 
 
 def predict_category(text: str):
-    if not ENABLE_CLASSIFIER:
+    if not settings.ENABLE_CLASSIFIER:
         raise RuntimeError("Classification is disabled in this deployment.")
 
     import tensorflow as tf
