@@ -1,15 +1,31 @@
 import chromadb
-from sentence_transformers import SentenceTransformer
 import re
-
+from sentence_transformers import SentenceTransformer
 
 CHROMA_PATH = "chroma_db"
 COLLECTION_NAME = "document_chunks"
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 
-# Load embedding model once
-embedding_model = SentenceTransformer(MODEL_NAME)
+# Lazy-loaded embedding model
+_embedding_model = None
+
+
+def get_embedding_model():
+    """
+    Load the SentenceTransformer model only when
+    embedding/search functionality is actually used.
+    """
+    global _embedding_model
+
+    if _embedding_model is None:
+        from sentence_transformers import SentenceTransformer
+
+        _embedding_model = SentenceTransformer(
+            MODEL_NAME
+        )
+
+    return _embedding_model
 
 
 # Persistent Chroma client
@@ -55,7 +71,9 @@ def add_document_chunks(
         return 0
 
     # Generate embeddings in batch
-    embeddings = embedding_model.encode(
+    model = get_embedding_model()
+
+    embeddings = model.encode(
         texts,
         normalize_embeddings=True
     ).tolist()
@@ -98,7 +116,9 @@ def semantic_search(
     if not query.strip():
         return []
 
-    query_embedding = embedding_model.encode(
+    model = get_embedding_model()
+
+    query_embedding = model.encode(
         query,
         normalize_embeddings=True
     ).tolist()
@@ -171,7 +191,9 @@ def balanced_semantic_search(
             top_k=top_k
         )
 
-    query_embedding = embedding_model.encode(
+    model = get_embedding_model()
+
+    query_embedding = model.encode(
         query,
         normalize_embeddings=True
     ).tolist()

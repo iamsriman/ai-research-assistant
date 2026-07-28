@@ -1,7 +1,5 @@
 import json
 import os
-import tensorflow as tf
-
 
 MODEL_PATH = "models/tf_classifier.keras"
 LABELS_PATH = "models/labels.json"
@@ -15,6 +13,8 @@ def load_classifier():
     global _model, _labels
 
     if _model is None:
+        import tensorflow as tf
+
         if not os.path.exists(MODEL_PATH):
             raise FileNotFoundError(
                 "TensorFlow classifier not found. Train the model first."
@@ -41,6 +41,8 @@ def load_classifier():
 
 
 def predict_category(text: str):
+    import tensorflow as tf
+
     if not text or not text.strip():
         raise ValueError(
             "Document text is empty."
@@ -48,11 +50,8 @@ def predict_category(text: str):
 
     model, labels = load_classifier()
 
-    # Limit very large input
     text = text[:20000]
 
-    # IMPORTANT:
-    # Pass input explicitly as TensorFlow string tensor
     input_tensor = tf.constant(
         [text],
         dtype=tf.string
