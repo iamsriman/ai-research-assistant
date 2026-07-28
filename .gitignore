@@ -1,28 +1,38 @@
-# Environment
+# Environment variables / secrets
 .env
-venv/
+.env.*
+!.env.example
 
 # Python
+venv/
+.venv/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Vector database
+chroma_db/
 
 # Logs
 logs/
 *.log
 
-# IDE
+# Uploaded/runtime data
+data/raw_documents/
+data/uploads/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# IDE / OS
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Local database
-research_assistant.db
-
-# Vector database
-chroma_db/
-
-# Uploaded PDFs
-data/raw_documents/
